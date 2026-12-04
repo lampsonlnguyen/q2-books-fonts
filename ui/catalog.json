@@ -4,7 +4,8 @@
     {
       "code": "vi",
       "name": "Tiếng Việt",
-      "path": "ui/translations/vi.tsv"
+      "path": "translations/vi.tsv",
+      "sha256": "0170d85c71cabe11692cac491fe964f5d74f9ca6ddaad0afc239814e2251a23a"
     }
   ]
 }
