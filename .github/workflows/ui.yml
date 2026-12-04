@@ -1,0 +1,27 @@
+name: Publish shared UI resources
+on:
+  push:
+    branches: [main]
+    paths: ['ui/**', '.github/workflows/ui.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ui-resources
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-pil python3-fonttools fonts-noto-core fonts-noto-cjk
+      - run: python3 ui/build_ui_resources.py dist-ui
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          tag="ui-${GITHUB_SHA}"
+          gh release create "$tag" dist-ui/* --target "$GITHUB_SHA" --title "Q2 shared UI resources" --notes "Independent UI translations and Q2G2 glyphs; not a Books font release." --latest=false
